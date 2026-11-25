@@ -32,75 +32,120 @@ package leetcode.editor.cn;
 public class P28ImplementStrstr {
     public static void main(String[] args) {
         Solution sloution = new P28ImplementStrstr().new Solution();
+        sloution.strStr3("hello", "lo");
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
+        /**
+         * 暴力破解
+         *
+         * @param haystack
+         * @param needle
+         * @return
+         */
         public int strStr(String haystack, String needle) {
-            int result = 0;
-            if (null == needle || null == haystack) {
-                return result;
-            }
-            result = haystack.indexOf(needle);
-            return result;
+            return haystack.indexOf(needle);
         }
 
+        /**
+         * 暴力破解
+         *
+         * @param haystack
+         * @param needle
+         * @return
+         */
         public int strStr2(String haystack, String needle) {
-            int n1 = haystack.length();
-            int n2 = needle.length();
-            if (n1 < n2) {
+            if (haystack.equals(needle) || haystack.length() < needle.length()) {
                 return -1;
-            } else if (n2 == 0) {
-                return 0;
             }
-            for (int i = 0; i < n1 - n2 + 1; i++) {
-                if (haystack.substring(i, i + n2).equals(needle)) {
+
+            for (int i = 0; i < haystack.length() - needle.length() + 1; i++) {
+                if (needle.equals(haystack.substring(i, i + needle.length()))) {
                     return i;
                 }
             }
             return -1;
         }
 
-        public int strStr3(String S, String T) {
-            if (T == null || T.length() == 0) {
-                return 0;
+        /**
+         * 暴力破解
+         *
+         * @param haystack
+         * @param needle
+         * @return
+         */
+        public int strStr3(String haystack, String needle) {
+            int n = haystack.length();
+            int m = needle.length();
+
+            // needle 比 haystack 长，直接 -1
+            if (m > n) {
+                return -1;
             }
-            int[] next = new int[T.length()];
-            getNext(T, next);
-            int i = 0;
-            int j = 0;
-            while (i < S.length() && j < T.length()) {
-                if (j == -1 || S.charAt(i) == T.charAt(j)) {
-                    i++;
+
+            // i：主串的起始位置，最大只能到 n - m
+            for (int i = 0; i <= n - m; i++) {
+                int j = 0;
+                // 逐字符比较
+                while (j < m && haystack.charAt(i + j) == needle.charAt(j)) {
                     j++;
-                } else {
-                    j = next[j];
                 }
-            }
-            if (j == T.length()) {
-                return i - j;
+                // 整个 needle 都匹配完
+                if (j == m) {
+                    return i;
+                }
             }
             return -1;
-
-
         }
+    }
 
-        private void getNext(String t, int[] next) {
-            next[0] = -1;
-            int i = 0;
-            int j = -1;
-            while (i < t.length() - 1) {
-                if (j == -1 || t.charAt(i) == t.charAt(j)) {
-                    i++;
-                    j++;
-                    next[i] = j;
-                } else {
-                    j = next[j];
-                }
+
+    /**
+     * KMP
+     *
+     * @param S
+     * @param T
+     * @return
+     */
+    public int strStr4(String S, String T) {
+        if (T == null || T.length() == 0) {
+            return 0;
+        }
+        int[] next = new int[T.length()];
+        getNext(T, next);
+        int i = 0;
+        int j = 0;
+        while (i < S.length() && j < T.length()) {
+            if (j == -1 || S.charAt(i) == T.charAt(j)) {
+                i++;
+                j++;
+            } else {
+                j = next[j];
+            }
+        }
+        if (j == T.length()) {
+            return i - j;
+        }
+        return -1;
+
+
+    }
+
+    private void getNext(String t, int[] next) {
+        next[0] = -1;
+        int i = 0;
+        int j = -1;
+        while (i < t.length() - 1) {
+            if (j == -1 || t.charAt(i) == t.charAt(j)) {
+                i++;
+                j++;
+                next[i] = j;
+            } else {
+                j = next[j];
             }
         }
     }
+}
 //leetcode submit region end(Prohibit modification and deletion)
 
-
-}

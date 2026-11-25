@@ -37,6 +37,13 @@ public class P70ClimbingStairs {
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
+        /**
+         * 滑动数组
+         * 时间复杂度为 O(n)
+         *
+         * @param n
+         * @return
+         */
         public int climbStairs(int n) {
 
             if (n <= 2) {
@@ -52,6 +59,76 @@ public class P70ClimbingStairs {
             return i2;
 
         }
+
+        /**
+         * 纯递归 会超时
+         * 时间复杂度为 O(2^n)
+         *
+         * @param n
+         * @return
+         */
+        public int climbStairs1(int n) {
+            if (n == 1) {
+                return 1;
+            } else if (n == 2) {
+                return 2;
+            } else {
+                return climbStairs1(n - 1) + climbStairs1(n - 2);
+            }
+        }
+
+        /**
+         * 记忆化递归
+         * 时间复杂度为 O(n)
+         *
+         * @param n
+         * @return
+         */
+        public int climbStairs3(int n) {
+            int[] dp = new int[n + 1];
+            return s(n, dp);
+        }
+
+        public int s(int n, int[] dp) {
+            if (n == 1) {
+                dp[1] = 1;
+                return 1;
+            }
+
+            if (n == 2) {
+                dp[2] = 2;
+                return 2;
+            }
+
+            if (dp[n] != 0) return dp[n];
+            dp[n] = s(n - 1, dp) + s(n - 2, dp);
+            return dp[n];
+
+        }
+
+        /**
+         * 记忆化搜索
+         * 时间复杂度为 O(n)
+         * <p>
+         * (动态规划-1)[https://www.bilibili.com/video/BV1r84y1379W?spm_id_from=333.788.videopod.sections&vd_source=0ccb51b99ecf23cbea342276990235c4]
+         *
+         * @param n
+         * @return
+         */
+        public int climbStairs4(int n) {
+            if (n == 1) {
+                return 1;
+            }
+
+            int[] dp = new int[n + 1];
+            dp[1] = 1;
+            dp[2] = 2;
+            for (int i = 3; i <= n; i++) {
+                dp[i] = dp[i - 1] + dp[i - 2];
+            }
+            return dp[n];
+        }
+
     }
 //leetcode submit region end(Prohibit modification and deletion)
 

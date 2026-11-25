@@ -41,7 +41,6 @@
 
 package leetcode.editor.cn;
 
-import com.sun.org.apache.regexp.internal.RE;
 
 import java.util.Stack;
 
@@ -53,25 +52,28 @@ import java.util.Stack;
 public class P20ValidParentheses {
     public static void main(String[] args) {
         Solution sloution = new P20ValidParentheses().new Solution();
+        sloution.isValid("(");
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
         public boolean isValid(String s) {
-            if (s.length() % 2 != 0) {
-                return false;
-            }
-            // 左括号代表入栈，右括号代表出栈
-            Stack<Character> stack = new Stack<Character>();
-            for (char c : s.toCharArray()) {
-                if ('(' == c) {
-                    stack.push(')');
-                } else if ('[' == c) {
-                    stack.push(']');
-                } else if ('{' == c) {
-                    stack.push('}');
-                } else if (stack.isEmpty() || c != stack.pop()) {
-                    return false;
+            Stack<Character> stack = new Stack();
+            for (char ss : s.toCharArray()) {
+                switch (ss) {
+                    case '(':
+                        stack.push(')');
+                        break;
+                    case '{':
+                        stack.push('}');
+                        break;
+                    case '[':
+                        stack.push(']');
+                        break;
+                    default:
+                        if (stack.isEmpty() || ss != stack.pop()) {
+                            return false;
+                        }
                 }
             }
             return stack.isEmpty();

@@ -56,6 +56,7 @@ import java.util.Map;
 public class P26RemoveDuplicatesFromSortedArray {
     public static void main(String[] args) {
         Solution sloution = new P26RemoveDuplicatesFromSortedArray().new Solution();
+        sloution.removeDuplicates(new int[]{0, 0, 1, 1, 1, 2, 2, 3, 3, 4});
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)

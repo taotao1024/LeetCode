@@ -29,12 +29,25 @@ package leetcode.editor.cn;
 public class P69Sqrtx {
     public static void main(String[] args) {
         Solution sloution = new P69Sqrtx().new Solution();
+        sloution.mySqrt(100);
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
         public int mySqrt(int x) {
-            return (int) Math.sqrt(x);
+            int l = -1, r = x;
+            while (l + 1 != r) {
+                int mid = (l + r) / 2;
+                if ((long) mid * mid <= x) {
+                    l = mid;
+                } else {
+                    r = mid;
+                }
+            }
+            if (0 == x || 1 == x) {
+                return x;
+            }
+            return l;
         }
     }
 //leetcode submit region end(Prohibit modification and deletion)

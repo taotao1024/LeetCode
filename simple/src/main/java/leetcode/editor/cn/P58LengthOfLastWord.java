@@ -17,8 +17,6 @@
 
 package leetcode.editor.cn;
 
-import org.w3c.dom.ls.LSException;
-
 /**
  * 最后一个单词的长度
  *
@@ -27,6 +25,7 @@ import org.w3c.dom.ls.LSException;
 public class P58LengthOfLastWord {
     public static void main(String[] args) {
         Solution sloution = new P58LengthOfLastWord().new Solution();
+        sloution.lengthOfLastWord2("Ho World a   ");
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
@@ -60,6 +59,21 @@ public class P58LengthOfLastWord {
                 }
                 return lastWordLen;
             }
+        }
+
+        public int lengthOfLastWord3(String s) {
+            int size = 0;
+            char[] str = s.toCharArray();
+            for (int i = 0; i < str.length - 1; i++) {
+                if (str[i] != ' ' && str[i + 1] != ' ') {
+                    size++;
+                } else if (str[i] == ' ' && str[i + 1] == ' ') {
+                    size = 0;
+                } else {
+                    size = 0;
+                }
+            }
+            return size + 1;
         }
     }
 //leetcode submit region end(Prohibit modification and deletion)

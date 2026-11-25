@@ -30,26 +30,21 @@ package leetcode.editor.cn;
 public class P14LongestCommonPrefix {
     public static void main(String[] args) {
         Solution sloution = new P14LongestCommonPrefix().new Solution();
+        sloution.longestCommonPrefix(new String[]{"flower", "flow", "flight"});
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
         public String longestCommonPrefix(String[] strs) {
-            // 参数校验
-            if (strs.length == 0) {
-                return "";
-            }
-            String result = strs[0];
-            // 算法内容
-            for (int i = 0; i < strs.length; i++) {
-                while (strs[i].indexOf(result) != 0) {
-                    result = result.substring(0, result.length() - 1);
-                    if (result.length() == 0) {
-                        return "";
-                    }
+            // 横向扫描
+            String sss = strs[0];
+            for (int i = 1; i < strs.length; i++) {
+                String s = strs[i];
+                while (!s.startsWith(sss)) {
+                    sss = sss.substring(0, sss.length() - 1);
                 }
             }
-            return result;
+            return sss;
         }
     }
 //leetcode submit region end(Prohibit modification and deletion)

@@ -21,6 +21,8 @@
 
 package leetcode.editor.cn;
 
+import java.util.Stack;
+
 /**
  * 加一
  *
@@ -33,23 +35,51 @@ public class P66PlusOne {
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
-        public int[] plusOne(int[] digits) {
-            int len = digits.length;
-            /**
-             * 末尾遍历
-             */
-            for (int i = len - 1; i >= 0; i--) {
-                digits[i]++;
-                digits[i] %= 10;
-                //
-                if (digits[i] != 0) {
-                    return digits;
+        public long calculateFlow(int[] flow, String expr) {
+            // 字母 a 对应 flow[0]，b 对应 flow[1] ...
+            Stack<Long> stack = new Stack<>();
+            long curr = 0;
+            int i = 0;
+            int n = expr.length();
+
+            while (i < n) {
+                char c = expr.charAt(i);
+
+                // 数字：读取完整倍数（1~99）
+                if (Character.isDigit(c)) {
+                    int num = 0;
+                    while (i < n && Character.isDigit(expr.charAt(i))) {
+                        num = num * 10 + (expr.charAt(i) - '0');
+                        i++;
+                    }
+                    // 数字后面一定紧跟 [
+                    // 保存当前层，进入括号
+                    stack.push(curr);
+                    stack.push((long) num);
+                    curr = 0;
+                    continue;
+                }
+
+                if (c == '[') {
+                    // 省略倍数的情况：前面没有数字，默认倍数 1
+                    stack.push(curr);
+                    stack.push(1L);
+                    curr = 0;
+                    i++;
+                } else if (c == ']') {
+                    // 弹出倍数和上一层的累计值
+                    long mult = stack.pop();
+                    long prev = stack.pop();
+                    curr = prev + mult * curr;
+                    i++;
+                } else {
+                    // 小写字母：取对应基础流量，直接相加
+                    int idx = c - 'a';
+                    curr += flow[idx];
+                    i++;
                 }
             }
-            // 999 --> 1000
-            digits = new int[len + 1];
-            digits[0] = 1;
-            return digits;
+            return curr;
         }
     }
     //leetcode submit region end(Prohibit modification and deletion)

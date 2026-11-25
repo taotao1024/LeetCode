@@ -15,7 +15,8 @@
 
 package leetcode.editor.cn;
 
-import com.sun.org.apache.bcel.internal.generic.RETURN;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * 两数之和
@@ -25,19 +26,22 @@ import com.sun.org.apache.bcel.internal.generic.RETURN;
 public class P1TwoSum {
     public static void main(String[] args) {
         Solution sloution = new P1TwoSum().new Solution();
+        sloution.twoSum(new int[]{2, 7, 11, 15}, 9);
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
         public int[] twoSum(int[] nums, int target) {
+            // 使用哈希表存储已经计算过的值
+            Map<Integer, Integer> hashMap = new HashMap<>(nums.length - 1);
             for (int i = 0; i < nums.length; i++) {
-                for (int j = i + 1; j < nums.length; j++) {
-                    if (nums[j] == target - nums[i]) {
-                        return new int[]{i, j};
-                    }
+                if (!hashMap.containsKey(target - nums[i])) {
+                    hashMap.put(nums[i], i);
+                } else {
+                    return new int[]{hashMap.get(target - nums[i]), i};
                 }
             }
-            return null;
+            return new int[]{0};
         }
     }
 //leetcode submit region end(Prohibit modification and deletion)

@@ -57,14 +57,12 @@ package leetcode.editor.cn;
 public class P27RemoveElement {
     public static void main(String[] args) {
         Solution sloution = new P27RemoveElement().new Solution();
+        sloution.removeElement(new int[]{0, 1, 2, 2, 3, 0, 4, 2}, 2);
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
         public int removeElement(int[] nums, int val) {
-            if (0 == nums.length || null == nums) {
-                return 0;
-            }
             int index = 0;
             for (int i = 0; i < nums.length; i++) {
                 if (nums[i] != val) {
