@@ -32,6 +32,7 @@ import java.util.Arrays;
 public class P88MergeSortedArray {
     public static void main(String[] args) {
         Solution sloution = new P88MergeSortedArray().new Solution();
+        sloution.merge3(new int[]{0}, 0, new int[]{2}, 1);
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
@@ -45,7 +46,9 @@ public class P88MergeSortedArray {
          * @param n
          */
         public void merge0(int[] nums1, int m, int[] nums2, int n) {
-            System.arraycopy(nums2, 0, nums1, m, n);
+            for (int i = 0; i < n; i++) {
+                nums1[m + i] = nums2[i];
+            }
             Arrays.sort(nums1);
         }
 
@@ -82,26 +85,20 @@ public class P88MergeSortedArray {
          * @param n
          */
         public void merge3(int[] nums1, int m, int[] nums2, int n) {
-            // two get pointers for nums1 and nums2
             int p1 = m - 1;
             int p2 = n - 1;
-            // set pointer for nums1
             int p = m + n - 1;
 
-            // while there are still elements to compare
-            while ((p1 >= 0) && (p2 >= 0))
-            // compare two elements from nums1 and nums2
-            // and add the largest one in nums1
-            {
+            while ((p1 >= 0) && (p2 >= 0)) {
                 nums1[p--] = (nums1[p1] < nums2[p2]) ? nums2[p2--] : nums1[p1--];
             }
 
-            // add missing elements from nums2
-            System.arraycopy(nums2, 0, nums1, 0, p2 + 1);
-
+            if (p2 >= 0) {
+                // 拷贝的长度为n剩余的元素数量
+                System.arraycopy(nums2, 0, nums1, 0, p2 + 1);
+            }
         }
-    }
 //leetcode submit region end(Prohibit modification and deletion)
 
-
+    }
 }

@@ -24,6 +24,7 @@ import leetcode.editor.cn.Bean.ListNode;
 public class P83RemoveDuplicatesFromSortedList {
     public static void main(String[] args) {
         Solution sloution = new P83RemoveDuplicatesFromSortedList().new Solution();
+        sloution.deleteDuplicates(new ListNode(1, new ListNode(1, new ListNode(3))));
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
@@ -41,8 +42,10 @@ public class P83RemoveDuplicatesFromSortedList {
             ListNode cur = head;
             while (cur != null && cur.next != null) {
                 if (cur.val == cur.next.val) {
+                    // 只是跳过重复节点，改变链表连接关系，但是cur不会后移。
                     cur.next = cur.next.next;
                 } else {
+                    // cur 后移
                     cur = cur.next;
                 }
             }

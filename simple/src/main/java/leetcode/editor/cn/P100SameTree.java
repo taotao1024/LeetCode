@@ -69,16 +69,23 @@ public class P100SameTree {
         }
 
         public boolean isSameTree0(TreeNode p, TreeNode q) {
+            return dfs(p, q);
+        }
+
+        boolean dfs(TreeNode p, TreeNode q) {
             if (p == null && q == null) {
                 return true;
             }
+
             if (p == null || q == null) {
                 return false;
             }
+
             if (p.val != q.val) {
                 return false;
             }
-            return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
+
+            return dfs(p.right, q.right) && dfs(p.left, q.left);
         }
     }
 //leetcode submit region end(Prohibit modification and deletion)
