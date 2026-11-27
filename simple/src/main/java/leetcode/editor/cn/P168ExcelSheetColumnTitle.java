@@ -41,11 +41,14 @@ package leetcode.editor.cn;
 public class P168ExcelSheetColumnTitle {
     public static void main(String[] args) {
         Solution sloution = new P168ExcelSheetColumnTitle().new Solution();
+        sloution.convertToTitle(701);
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
         public String convertToTitle(int n) {
+            // System.out.println((int) 'A' + " =  " + (char) 65);
+
             StringBuilder stringBuilder = new StringBuilder();
             while (n != 0) {
                 n--;//这里稍作处理，因为它是从1开始
@@ -55,6 +58,7 @@ public class P168ExcelSheetColumnTitle {
             return stringBuilder.reverse().toString();
         }
     }
+
 //leetcode submit region end(Prohibit modification and deletion)
 }
 

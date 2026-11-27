@@ -28,6 +28,7 @@ import java.util.Arrays;
 public class P136SingleNumber {
     public static void main(String[] args) {
         Solution sloution = new P136SingleNumber().new Solution();
+        sloution.singleNumber1(new int[]{4, 1, 2, 1, 2});
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
@@ -38,12 +39,12 @@ public class P136SingleNumber {
          * @param nums
          * @return
          */
-        public int singleNumber0(int[] nums) {
-            int single = 0;
-            for (int num : nums) {
-                single ^= num;
+        public int singleNumber(int[] nums) {
+            int rst = 0;
+            for (int i = 0; i < nums.length; i++) {
+                rst = rst ^ nums[i];
             }
-            return single;
+            return rst;
         }
 
 
@@ -53,26 +54,19 @@ public class P136SingleNumber {
          * @param nums 数组
          * @return
          */
-        public int singleNumber(int[] nums) {
-            int length = nums.length;
-            if (length == 1) {
-                return nums[0];
-            }
+        public int singleNumber1(int[] nums) {
             Arrays.sort(nums);
-            // 去头
-            if (nums[0] != nums[1]) {
-                return nums[0];
-            }
-            // 去尾
-            if (nums[length - 1] != nums[length - 2]) {
-                return nums[length - 1];
-            }
-            for (int i = 1, lg = nums.length - 1; i < lg; i++) {
-                if (nums[i] != nums[i - 1] && nums[i] != nums[i + 1]) {
+            for (int i = 0; i < nums.length; i++) {
+                if (i == nums.length - 1) {
+                    return nums[i];
+                }
+                if (nums[i] == nums[i + 1]) {
+                    i++;
+                } else {
                     return nums[i];
                 }
             }
-            return 0;
+            return -1;
         }
     }
 //leetcode submit region end(Prohibit modification and deletion)
