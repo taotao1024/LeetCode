@@ -1,5 +1,7 @@
 # 刷题步骤
-真题练习 [2026年OD机试](https://www.zhihu.com/people/85-7-4-97-39)
+真题练习
+ - [2026年OD机试](https://www.zhihu.com/people/85-7-4-97-39)
+ - [2026年OD机试](https://blog.csdn.net/2601_95165999/article/details/171194981)
 
 # Prompt
 

@@ -60,11 +60,21 @@ public class P49GroupAnagrams {
 
     public static void main(String[] args) {
         Solution solution = new P49GroupAnagrams().new Solution();
-        solution.groupAnagrams(new String[]{"eat", "tea", "tan", "ate", "nat", "bat"});
+        solution.groupAnagrams1(new String[]{"eat", "tea", "tan", "ate", "nat", "bat"});
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
+        /**
+         * 时间复杂度：O(NKlogK)
+         * - Arrays.sort(sc) = klogk
+         * - for() = n
+         * 空间复杂度：O(NK)
+         * - n个字母 k表示字母长度
+         *
+         * @param strs
+         * @return
+         */
         public List<List<String>> groupAnagrams(String[] strs) {
             Map<String, List<String>> map = new HashMap<>();
             for (String s : strs) {
@@ -77,6 +87,41 @@ public class P49GroupAnagrams {
                     l.add(s);
                     map.put(new String(sc), l);
                 }
+            }
+            return new ArrayList<>(map.values());
+        }
+
+        /**
+         * 时间复杂度：O(n*(k+26))
+         * - for(k) = k
+         * - for(int[]) = 26
+         * - for(strs[]) = n
+         * 空间复杂度：O(N(K+26))
+         * - n个字母 k表示字母长度
+         *
+         * @param strs
+         * @return
+         */
+        public List<List<String>> groupAnagrams1(String[] strs) {
+            Map<String, List<String>> map = new HashMap<>();
+            int[] ints = new int[26];
+            for (String s : strs) {
+                Arrays.fill(ints, 0);
+                for (int i = 0; i < s.length(); i++) {
+                    ints[s.charAt(i) - 'a'] += 1;
+                }
+
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < 26; i++) {
+                    if (ints[i] > 0) {
+                        sb.append((char) (i + 'a'));
+                        sb.append(ints[i]);
+                    }
+                }
+
+                List<String> list = map.getOrDefault(sb.toString(), new ArrayList<String>());
+                list.add(s);
+                map.put(sb.toString(), list);
             }
             return new ArrayList<>(map.values());
         }
