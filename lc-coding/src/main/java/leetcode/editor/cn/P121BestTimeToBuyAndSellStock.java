@@ -38,23 +38,82 @@ package leetcode.editor.cn;
 // Related Topics 数组 动态规划 👍 4159 👎 0
 
 
+import java.util.Arrays;
+
 public class P121BestTimeToBuyAndSellStock {
 
     public static void main(String[] args) {
         Solution solution = new P121BestTimeToBuyAndSellStock().new Solution();
+        check(solution, new int[]{7, 1, 5, 3, 6, 4}, 5);
+        check(solution, new int[]{7, 6, 4, 3, 1}, 0);
+        check(solution, new int[]{1, 2}, 1);
+        check(solution, new int[]{2, 1}, 0);
+        check(solution, new int[]{5}, 0);
+        check(solution, new int[]{2, 4, 1}, 2);
+        check(solution, new int[]{1, 2, 3, 4, 5}, 4);
+        check(solution, new int[]{5, 4, 3, 2, 1}, 0);
+        check(solution, new int[]{0, 0, 0}, 0);
+        check(solution, new int[]{3, 3, 5, 0, 0, 3}, 3);
+        check(solution, new int[]{2, 1, 4, 5, 7, 2, 4, 3}, 6);
+        check(solution, new int[]{6, 1, 6, 4, 3, 5, 8, 2}, 7);
+        check(solution, new int[]{1, 7, 5, 9}, 8);
+
+        System.out.println("所有测试通过");
+    }
+
+    private static void check(Solution solution, int[] prices, int expected) {
+        int actual = solution.maxProfit(prices);
+        int actualBrute = solution.maxProfit1(prices);
+        if (actual != expected || actualBrute != expected) {
+            throw new AssertionError("prices=" + Arrays.toString(prices)
+                    + ", expected=" + expected
+                    + ", maxProfit=" + actual
+                    + ", maxProfit1=" + actualBrute);
+        }
     }
 
     //leetcode submit region begin(Prohibit modification and deletion)
     class Solution {
+        /**
+         * 一次遍历
+         * <p>
+         * 时间复杂度 O(n)
+         * 空间复杂度 O(1)
+         *
+         * @param prices
+         * @return
+         */
         public int maxProfit(int[] prices) {
-            int min = Integer.MAX_VALUE;
+            // 最低价格
+            int minprice = Integer.MAX_VALUE;
+            //  最大利润
+            int maxprofit = 0;
+            for (int i = 0; i < prices.length; i++) {
+                if (prices[i] < minprice) {
+                    // 当前数小于最小数 更新最小数
+                    minprice = prices[i];
+                } else if (prices[i] - minprice > maxprofit) {
+                    // 当前利润大于最大利润 更新最大利润
+                    maxprofit = prices[i] - minprice;
+                }
+            }
+            return maxprofit;
+        }
+
+        /**
+         * 暴力破解
+         * <p>
+         * 时间复杂度 O(n^2)
+         * 空间复杂度 O(1)
+         *
+         * @param prices
+         * @return
+         */
+        public int maxProfit1(int[] prices) {
             int max = 0;
             for (int i = 0; i < prices.length; i++) {
-                if (prices[i] < min) {
-                    min = prices[i];
-                }
-                if (prices[i] - min > max) {
-                    max = prices[i] - min;
+                for (int j = i; j < prices.length; j++) {
+                    max = Math.max(max, prices[j] - prices[i]);
                 }
             }
             return max;

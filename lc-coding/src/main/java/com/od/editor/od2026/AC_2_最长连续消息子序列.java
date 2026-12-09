@@ -23,7 +23,7 @@ import java.util.Map;
  *
  * <p>复杂度：时间复杂度 O(n)，空间复杂度 O(m)，其中 m 为不同消息编号数量。</p>
  */
-public class AC_1_最长连续消息子序列 {
+public class AC_2_最长连续消息子序列 {
 
     public static void main(String[] args) {
         Solution solution = new Solution();
