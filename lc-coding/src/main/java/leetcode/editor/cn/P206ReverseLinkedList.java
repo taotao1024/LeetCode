@@ -96,7 +96,7 @@ public class P206ReverseLinkedList {
          * @param head
          * @return
          */
-        public ListNode reverseList1(ListNode head) {
+        public ListNode reverseList2(ListNode head) {
             return dp(head);
         }
 
@@ -134,6 +134,15 @@ public class P206ReverseLinkedList {
             head.next.next = head;
             head.next = null;
             return newHead;
+        }
+
+
+        public ListNode reverseList3(ListNode head) {
+            ListNode ans = null;
+            for (ListNode x = head; x != null; x = x.next) {
+                ans = new ListNode(x.val, ans);
+            }
+            return ans;
         }
     }
 //leetcode submit region end(Prohibit modification and deletion)
